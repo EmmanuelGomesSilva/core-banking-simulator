@@ -20,7 +20,6 @@ public class ClienteService {
     public Cliente salvar(Cliente cliente) {
         Optional<Cliente> existente = clienteRepository.findByCpf(cliente.getCpf());
 
-        // Existe algum cliente com esse CPF cujo ID seja diferente deste ID informado?
         if (clienteRepository.existsByCpfAndIdNot(cliente.getCpf(), cliente.getId())) {
             throw new ClienteDuplicadoException("CPF já cadastrado");
         }

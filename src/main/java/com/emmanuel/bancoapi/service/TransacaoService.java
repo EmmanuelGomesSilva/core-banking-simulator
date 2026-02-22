@@ -120,13 +120,13 @@ public class TransacaoService {
     }
 
     public List<TransacaoResponseDTO> listarTransacoes() {
-        return transacaoRepository.findAll().stream()
+        return transacaoRepository.findAll()
+                .stream()
                 .map(TransacaoResponseDTO::fromEntity)
                 .toList();
     }
 
-    public List<TransacaoResponseDTO> encontrarPorContaOrigemOuDestino(UUID contaId) {
-        buscarConta(contaId);
+    public List<TransacaoResponseDTO> encontrarPorContaOrigemOuDestino(UUID contaId) {buscarConta(contaId);
         return transacaoRepository.findByContaOrigemIdOrContaDestinoId(contaId, contaId)
                 .stream()
                 .map(TransacaoResponseDTO::fromEntity)

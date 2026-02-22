@@ -47,10 +47,10 @@ public class ClienteController {
 
         List<Cliente> list = clienteService.listar();
 
-        List<ClienteResponseDTO> dtoList = list.stream() //Transforma a lista em fluxo
-                .map(ClienteResponseDTO::fromEntity) // Para cada cliente, chama: ClienteResponseDTO.fromEntity(cliente)
-                .toList(); // Cria nova lista com os DTOs
-
+        List<ClienteResponseDTO> dtoList = list
+                .stream()
+                .map(ClienteResponseDTO::fromEntity)
+                .toList();
         return ResponseEntity.ok(dtoList);
 
     }
@@ -79,6 +79,7 @@ public class ClienteController {
                 ClienteResponseDTO.fromEntity(atualizado)
         );
     }
+
     @DeleteMapping("/{id}")
     public ResponseEntity<Void> deletar(@PathVariable UUID id) {
         clienteService.deletar(id);

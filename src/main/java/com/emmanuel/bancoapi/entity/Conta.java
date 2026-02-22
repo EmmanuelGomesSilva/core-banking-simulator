@@ -31,7 +31,7 @@ public class Conta {
     private BigDecimal saldo;
 
     @Enumerated(EnumType.STRING)
-    @Column(nullable = false)
+    @Column(nullable = false, length = 20)
     private TipoConta tipoConta;
 
     @ManyToOne
